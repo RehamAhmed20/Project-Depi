@@ -1,6 +1,20 @@
-
 {
-  "users": [],
+  "users": [
+    {
+      "id": "1",
+      "name": "Admin",
+      "email": "admin@hiddengems.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "name": "Sample User",
+      "email": "user@hiddengems.com",
+      "password": "user123",
+      "role": "user"
+    }
+  ],
   "places": [],
   "categories": [],
   "reviews": [],
