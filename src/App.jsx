@@ -5,12 +5,13 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
+import Home from "./pages/Home";
 
 export default function App() {
   return (
     <Routes>
       {/* مؤقت: صفحة Home هتبقى من شغل Member 2، شيلي السطر ده لما تتدمج */}
-      <Route path="/" element={<h1>Home page (Member 2)</h1>} />
+      <Route path="/" element={<Home />} />
 
       {/* صفحات Member 1 */}
       <Route path="/login" element={<Login />} />
