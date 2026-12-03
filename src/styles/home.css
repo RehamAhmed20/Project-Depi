@@ -1,10 +1,10 @@
+
 .home-page {
   background: var(--offwhite);
   min-height: 100vh;
 }
 
 /* Navbar */
-
 .home-navbar {
   background: var(--forest-dark);
   color: white;
@@ -46,7 +46,6 @@
 }
 
 /* Hero */
-
 .home-hero {
   background: var(--forest-dark);
   color: white;
@@ -59,6 +58,7 @@
 .home-hero-content {
   max-width: 650px;
   margin: auto;
+  width: 100%;
 }
 
 .home-hero h1 {
@@ -71,10 +71,12 @@
   color: var(--beige);
   font-size: 15px;
   margin-bottom: 20px;
+  line-height: 1.7;
 }
 
 .home-search {
   display: flex;
+  align-items: center;
   background: white;
   border-radius: 30px;
   padding: 5px;
@@ -83,18 +85,27 @@
 }
 
 .home-search input {
+  flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   border-radius: 30px;
-  padding-left: 15px;
+  padding: 10px 15px;
+  font-size: 14px;
 }
 
-.home-search a {
+.home-search button {
   background: var(--gold);
   color: white;
-  text-decoration: none;
+  border: none;
   border-radius: 25px;
   padding: 10px 22px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.home-search button:hover {
+  opacity: 0.9;
 }
 
 .home-explore-btn {
@@ -107,7 +118,6 @@
 }
 
 /* Main Content */
-
 .home-container {
   width: 85%;
   max-width: 1150px;
@@ -121,13 +131,13 @@
 .home-section h2 {
   font-size: 23px;
   margin-bottom: 18px;
+  color: var(--forest-dark);
 }
 
 /* Categories */
-
 .home-categories {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -139,6 +149,13 @@
   border: 1px solid var(--line);
   border-radius: 9px;
   padding: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s;
+}
+
+.home-category-card:hover {
+  transform: translateY(-3px);
 }
 
 .home-category-card > span {
@@ -146,6 +163,7 @@
   color: white;
   width: 35px;
   height: 35px;
+  flex-shrink: 0;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -154,16 +172,16 @@
 .home-category-card h3 {
   font-size: 13px;
   margin: 0;
+  color: var(--forest-dark);
 }
 
 .home-category-card p {
   font-size: 11px;
-  margin: 0;
+  margin: 4px 0 0;
   color: var(--muted);
 }
 
 /* Places */
-
 .home-section-header {
   display: flex;
   justify-content: space-between;
@@ -173,11 +191,12 @@
 .home-section-header a {
   color: var(--forest);
   font-size: 13px;
+  text-decoration: none;
 }
 
 .home-places {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
 }
 
@@ -193,10 +212,36 @@
   transform: translateY(-5px);
 }
 
-.home-place-card img {
+.home-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  height: 100%;
+}
+
+.home-place-card img,
+.home-image-placeholder {
   width: 100%;
   height: 130px;
   object-fit: cover;
+}
+
+.home-image-placeholder {
+  background: var(--beige-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--forest);
+}
+
+.home-image-placeholder span {
+  font-size: 28px;
+}
+
+.home-image-placeholder p {
+  font-size: 11px;
+  margin: 5px 0;
 }
 
 .home-place-info {
@@ -205,6 +250,8 @@
 
 .home-place-info h3 {
   font-size: 14px;
+  color: var(--forest-dark);
+  margin: 0 0 8px;
 }
 
 .home-place-info p {
@@ -219,7 +266,6 @@
 }
 
 /* Suggest */
-
 .home-suggest {
   background: var(--beige);
   margin-top: 40px;
@@ -244,7 +290,6 @@
 }
 
 /* Footer */
-
 .home-footer {
   background: var(--forest-dark);
   color: white;
@@ -275,9 +320,16 @@
 .home-footer-links a {
   color: white;
   font-size: 12px;
+  text-decoration: none;
 }
 
 /* Responsive */
+@media (max-width: 900px) {
+  .home-categories,
+  .home-places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 768px) {
   .home-navbar {
@@ -287,14 +339,6 @@
   .home-nav-links {
     flex-wrap: wrap;
     gap: 12px;
-  }
-
-  .home-categories {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .home-places {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .home-hero {
@@ -307,11 +351,12 @@
 }
 
 @media (max-width: 450px) {
-  .home-places {
+  .home-places,
+  .home-categories {
     grid-template-columns: 1fr;
   }
 
-  .home-categories {
-    grid-template-columns: 1fr;
+  .home-search {
+    max-width: 100%;
   }
 }

@@ -1,65 +1,98 @@
-import { Link } from "react-router-dom";
+
+import { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles/home.css";
+import { getAllPlaces, getAllCategories } from "../services/placeService";
 
-const categories = [
-  { icon: "☕", name: "Hidden Cafes", count: "12 places" },
-  { icon: "🍽️", name: "Restaurants", count: "25 places" },
-  { icon: "🌿", name: "Natural Places", count: "18 places" },
-  { icon: "🏛️", name: "Tourist Attractions", count: "15 places" },
-  { icon: "🛍️", name: "Local Shops", count: "10 places" },
-  { icon: "💎", name: "Unique Destinations", count: "8 places" },
-];
-
-const featuredPlaces = [
-  {
-    id: 1,
-    name: "Elephantine Garden Cafe",
-    city: "Aswan",
-    rating: "4.8",
-    image:
-      "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=500",
-  },
-  {
-    id: 2,
-    name: "Old Cairo Koshary Corner",
-    city: "Cairo",
-    rating: "4.7",
-    image:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=500",
-  },
-  {
-    id: 3,
-    name: "Corniche Window Cafe",
-    city: "Alexandria",
-    rating: "4.9",
-    image:
-      "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=500",
-  },
-  {
-    id: 4,
-    name: "West Bank Farm Breakfast",
-    city: "Luxor",
-    rating: "4.6",
-    image:
-      "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=500",
-  },
-];
+const categoryIcons = {
+  "Hidden Cafés": "☕",
+  Restaurants: "🍽️",
+  Nature: "🌿",
+  Historical: "🏛️",
+  "Tourist Attractions": "🏛️",
+  Adventure: "🧗",
+  "Unique Destinations": "💎",
+  "Local Shops": "🛍️",
+};
 
 function PlaceCard({ place }) {
   return (
     <div className="home-place-card">
-      <img src={place.image} alt={place.name} />
+      <Link to="/explore" className="home-card-link">
+        {place.images?.[0] ? (
+          <img src={place.images[0]} alt={place.name} />
+        ) : (
+          <div className="home-image-placeholder">
+            <span>🌿</span>
+            <p>Image coming soon</p>
+          </div>
+        )}
 
-      <div className="home-place-info">
-        <h3>{place.name}</h3>
-        <p>📍 {place.city}</p>
-        <span>⭐ {place.rating} / 5</span>
-      </div>
+        <div className="home-place-info">
+          <h3>{place.name}</h3>
+          <p>📍 {place.city}</p>
+
+          {place.rating != null ? (
+            <span>⭐ {Number(place.rating).toFixed(1)} / 5</span>
+          ) : (
+            <span>✨ Discover this place</span>
+          )}
+        </div>
+      </Link>
     </div>
   );
 }
 
 export default function Home() {
+  const [places, setPlaces] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const placesData = await getAllPlaces();
+        const categoriesData = await getAllCategories();
+
+        const approvedPlaces = placesData.filter(
+          (place) =>
+            !place.status ||
+            place.status.toLowerCase() === "approved"
+        );
+
+        setPlaces(approvedPlaces);
+        setCategories(categoriesData);
+      } catch (error) {
+        console.error("Error loading Home data:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    if (search.trim()) {
+      navigate(`/explore?search=${encodeURIComponent(search.trim())}`);
+    } else {
+      navigate("/explore");
+    }
+  };
+
+  const featuredPlaces = [...places]
+    .sort((a, b) => Number(b.rating || 0) - Number(a.rating || 0))
+    .slice(0, 4);
+
+  const recentlyAdded = [...places]
+    .sort((a, b) => Number(b.id) - Number(a.id))
+    .slice(0, 4);
+
   return (
     <div className="home-page">
 
@@ -96,14 +129,16 @@ export default function Home() {
             favorites. Discover Egypt beyond the usual tourist spots.
           </p>
 
-          <div className="home-search">
+          <form className="home-search" onSubmit={handleSearch}>
             <input
               type="text"
               placeholder='Try "hidden", "cafe" or "Aswan"'
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
             />
 
-            <Link to="/explore">Search</Link>
-          </div>
+            <button type="submit">Search</button>
+          </form>
 
           <Link to="/explore" className="home-explore-btn">
             Explore all places
@@ -118,16 +153,29 @@ export default function Home() {
           <h2>Popular categories</h2>
 
           <div className="home-categories">
-            {categories.map((category) => (
-              <div className="home-category-card" key={category.name}>
-                <span>{category.icon}</span>
+            {categories.map((category) => {
+              const count = places.filter(
+                (place) =>
+                  String(place.categoryId) === String(category.id)
+              ).length;
 
-                <div>
-                  <h3>{category.name}</h3>
-                  <p>{category.count}</p>
-                </div>
-              </div>
-            ))}
+              return (
+                <Link
+                  to={`/explore?category=${category.id}`}
+                  className="home-category-card"
+                  key={category.id}
+                >
+                  <span>
+                    {categoryIcons[category.name] || "📍"}
+                  </span>
+
+                  <div>
+                    <h3>{category.name}</h3>
+                    <p>{count} places</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
@@ -135,14 +183,18 @@ export default function Home() {
         <section className="home-section">
           <div className="home-section-header">
             <h2>Featured places</h2>
-            <Link to="/explore">See top rated →</Link>
+            <Link to="/explore">See all →</Link>
           </div>
 
-          <div className="home-places">
-            {featuredPlaces.map((place) => (
-              <PlaceCard key={place.id} place={place} />
-            ))}
-          </div>
+          {loading ? (
+            <p>Loading places...</p>
+          ) : (
+            <div className="home-places">
+              {featuredPlaces.map((place) => (
+                <PlaceCard key={place.id} place={place} />
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Recently Added */}
@@ -152,11 +204,15 @@ export default function Home() {
             <Link to="/explore">Browse everything →</Link>
           </div>
 
-          <div className="home-places">
-            {featuredPlaces.slice().reverse().map((place) => (
-              <PlaceCard key={place.id} place={place} />
-            ))}
-          </div>
+          {loading ? (
+            <p>Loading places...</p>
+          ) : (
+            <div className="home-places">
+              {recentlyAdded.map((place) => (
+                <PlaceCard key={place.id} place={place} />
+              ))}
+            </div>
+          )}
         </section>
 
       </main>

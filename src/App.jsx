@@ -6,12 +6,14 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import Home from "./pages/Home";
+import Explore from "./pages/Explore"; 
 
 export default function App() {
   return (
     <Routes>
       {/* مؤقت: صفحة Home هتبقى من شغل Member 2، شيلي السطر ده لما تتدمج */}
       <Route path="/" element={<Home />} />
+      <Route path="/explore" element={<Explore />} />
 
       {/* صفحات Member 1 */}
       <Route path="/login" element={<Login />} />
