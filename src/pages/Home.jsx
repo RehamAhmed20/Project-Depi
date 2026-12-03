@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/home.css";
@@ -95,25 +94,6 @@ export default function Home() {
 
   return (
     <div className="home-page">
-
-      {/* Navbar */}
-      <nav className="home-navbar">
-        <Link to="/" className="home-logo">
-          🌿 Hidden Gems
-        </Link>
-
-        <div className="home-nav-links">
-          <Link to="/">Home</Link>
-          <Link to="/explore">Explore</Link>
-          <Link to="/map">Map</Link>
-          <Link to="/favorites">Favorites</Link>
-          <Link to="/suggest-place">Suggest a place</Link>
-        </div>
-
-        <Link to="/login" className="home-login">
-          Log in
-        </Link>
-      </nav>
 
       {/* Hero Section */}
       <section className="home-hero">
@@ -227,24 +207,6 @@ export default function Home() {
           <Link to="/login">Suggest a place</Link>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="home-footer">
-        <div>
-          <h3>🌿 Hidden Gems</h3>
-          <p>Discover the underrated places of Egypt.</p>
-        </div>
-
-        <div className="home-footer-links">
-          <Link to="/explore">Explore</Link>
-          <Link to="/map">Map</Link>
-          <Link to="/login">Suggest a place</Link>
-        </div>
-
-        <small>
-          © 2026 Hidden Gems. All rights reserved.
-        </small>
-      </footer>
 
     </div>
   );
