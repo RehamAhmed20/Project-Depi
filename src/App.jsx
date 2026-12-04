@@ -9,6 +9,9 @@ import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import Home from "./pages/Home";
 import Explore from "./pages/Explore";
+import AdminDashboard from "./pages/AdminDashboard";
+import PlaceForm from "./pages/PlaceForm";
+import SuggestPlace from "./pages/SuggestPlace";
 
 export default function App() {
   return (
@@ -31,6 +34,42 @@ export default function App() {
           element={
             <ProtectedRoute>
               <Profile />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* اقتراح مكان (يوزر مسجل) */}
+        <Route
+          path="/suggest-place"
+          element={
+            <ProtectedRoute>
+              <SuggestPlace />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* صفحات الأدمن (Member 5) */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute adminOnly>
+              <AdminDashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/places/new"
+          element={
+            <ProtectedRoute adminOnly>
+              <PlaceForm />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/places/:id/edit"
+          element={
+            <ProtectedRoute adminOnly>
+              <PlaceForm />
             </ProtectedRoute>
           }
         />
