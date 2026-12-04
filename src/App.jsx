@@ -5,6 +5,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
+import PlaceDetails from "./pages/PlaceDetails";
 
 export default function App() {
   return (
@@ -25,6 +26,8 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/placeDetails/:id" element={<PlaceDetails />} />
+
     </Routes>
   );
 }
