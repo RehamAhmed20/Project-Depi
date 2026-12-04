@@ -1,6 +1,6 @@
 
 import { useState, useEffect, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import "../styles/explore.css";
 import { getAllPlaces, getAllCategories } from "../services/placeService";
 
@@ -154,6 +154,7 @@ const sortOptions = [
 
 function Explore() {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const [search, setSearch] = useState(
     searchParams.get("search") || ""
@@ -348,7 +349,12 @@ function Explore() {
             const isFavorite = favorites.includes(place.id);
 
             return (
-              <article className="place-card" key={place.id}>
+              <article
+                 className="place-card"
+                 key={place.id}
+                 onClick={() => navigate(`/placeDetails/${place.id}`)}
+                 style={{ cursor: "pointer" }}
+              >
                 <div className="place-card-media">
                   {place.images?.[0] ? (
                     <img
@@ -368,7 +374,10 @@ function Explore() {
                   <button
                     type="button"
                     className="place-card-heart"
-                    onClick={() => toggleFavorite(place.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFavorite(place.id);
+                     }}
                     aria-label={
                       isFavorite
                         ? "Remove from favorites"
