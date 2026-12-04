@@ -22,7 +22,6 @@
       "id": "xThjUbe"
     }
   ],
-  
   "places": [
     {
       "id": "4",
@@ -319,6 +318,56 @@
       "rating": null,
       "reviewCount": 0,
       "status": "approved"
+    },
+    {
+      "name": "bn msv cm,SVM,",
+      "city": "SDVng<B",
+      "address": "MB< M<",
+      "categoryId": "1",
+      "description": "XVXCbz",
+      "images": [
+        "XCBcxbxz"
+      ],
+      "latitude": 55,
+      "longitude": 60,
+      "status": "rejected",
+      "rating": null,
+      "reviewCount": 0,
+      "id": "_VmbU91"
+    },
+    {
+      "name": "sfbdzn/.fdSG",
+      "city": "DSGdG",
+      "address": "sDGDSF",
+      "categoryId": "2",
+      "description": "SDGd",
+      "images": [
+        "DSGzdfdSD"
+      ],
+      "latitude": 55,
+      "longitude": 47,
+      "status": "rejected",
+      "submittedBy": "2",
+      "rating": null,
+      "reviewCount": 0,
+      "id": "kcfW4CI"
+    },
+    {
+      "name": "nb,.,b",
+      "city": "kn,k",
+      "address": ",bxdx,b",
+      "categoryId": "3",
+      "description": "DBVsbf",
+      "images": [
+        "sdgfdczfd"
+      ],
+      "latitude": 4,
+      "longitude": 3,
+      "status": "rejected",
+      "submittedBy": "1",
+      "rating": null,
+      "reviewCount": 0,
+      "id": "1ZsgYxN"
     }
   ],
   "categories": [
@@ -357,6 +406,10 @@
       "name": "Local Shops",
       "description": "Crafts, spices and workshops",
       "icon": "store"
+    },
+    {
+      "name": "fun",
+      "id": "rzsoqOA"
     }
   ],
   "reviews": [],
