@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import "../styles/explore.css";
 import { getAllPlaces, getAllCategories } from "../services/placeService";
+import FavoriteButton from "../components/FavoriteButton";
 
 /* ---------- Small icon / star components ---------- */
 
@@ -41,21 +42,6 @@ function PinIcon() {
   );
 }
 
-function HeartIcon({ filled }) {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill={filled ? "#e0364a" : "none"}
-      stroke={filled ? "#e0364a" : "#234b3c"}
-      strokeWidth="2"
-      aria-hidden="true"
-    >
-      <path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5 6.5 5c2 0 3.5 1.1 5.5 3 2-1.9 3.5-3 5.5-3C21 5 22.8 8.6 21.5 11.8 19.5 16.4 12 21 12 21z" />
-    </svg>
-  );
-}
 
 /* ---------- Custom Dropdown ---------- */
 
@@ -169,7 +155,7 @@ function Explore() {
 
   const [selectedCity, setSelectedCity] = useState("");
   const [sortBy, setSortBy] = useState("default");
-  const [favorites, setFavorites] = useState([]);
+
 
   /* Load data from db.json */
 
@@ -203,15 +189,6 @@ function Explore() {
     setSelectedCity("");
   }, [searchParams]);
 
-  /* Favorites */
-
-  const toggleFavorite = (id) => {
-    setFavorites((prev) =>
-      prev.includes(id)
-        ? prev.filter((item) => item !== id)
-        : [...prev, id]
-    );
-  };
 
   /* Cities */
 
@@ -346,7 +323,6 @@ function Explore() {
                 : null;
 
             const reviews = place.reviewCount ?? 0;
-            const isFavorite = favorites.includes(place.id);
 
             return (
               <article
@@ -371,22 +347,7 @@ function Explore() {
                     </span>
                   )}
 
-                  <button
-                    type="button"
-                    className="place-card-heart"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleFavorite(place.id);
-                     }}
-                    aria-label={
-                      isFavorite
-                        ? "Remove from favorites"
-                        : "Add to favorites"
-                    }
-                    aria-pressed={isFavorite}
-                  >
-                    <HeartIcon filled={isFavorite} />
-                  </button>
+                  <FavoriteButton placeId={place.id} />
                 </div>
 
                 <div className="place-card-body">

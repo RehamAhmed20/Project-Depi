@@ -14,6 +14,8 @@ import AdminDashboard from "./pages/AdminDashboard";
 import PlaceForm from "./pages/PlaceForm";
 import SuggestPlace from "./pages/SuggestPlace";
 import PlaceDetails from "./pages/PlaceDetails";
+import Map from "./pages/Map";
+import Favorites from "./pages/Favorites";
 
 export default function App() {
   return (
@@ -23,6 +25,15 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/explore" element={<Explore />} />
+        <Route path="/map" element={<Map />} />
+        <Route
+          path="/favorites"
+          element={
+            <ProtectedRoute>
+              <Favorites />
+            </ProtectedRoute>
+          }
+        />
 
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
