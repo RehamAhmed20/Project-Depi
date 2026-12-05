@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="site-footer-main">
         <div>
-          <h3>💎 Hidden Gems</h3>
+         
           <p>Discover the underrated places of Egypt. A DEPI graduation project.</p>
         </div>
 
