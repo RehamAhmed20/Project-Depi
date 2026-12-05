@@ -1,5 +1,6 @@
-// كل الـ Routes (الربط بين الرابط والصفحة) في المشروع بتتكتب هنا.
+// All routes are defined here.
 import { Routes, Route } from "react-router-dom";
+
 import ProtectedRoute from "./components/ProtectedRoute";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -12,23 +13,20 @@ import Explore from "./pages/Explore";
 import AdminDashboard from "./pages/AdminDashboard";
 import PlaceForm from "./pages/PlaceForm";
 import SuggestPlace from "./pages/SuggestPlace";
+import PlaceDetails from "./pages/PlaceDetails";
 
 export default function App() {
   return (
     <>
-      {/* النافبار ثابت فوق في كل الصفحات */}
       <Navbar />
 
       <Routes>
-        {/* مؤقت: صفحة Home هتبقى من شغل Member 2، شيلي السطر ده لما تتدمج */}
         <Route path="/" element={<Home />} />
         <Route path="/explore" element={<Explore />} />
 
-        {/* صفحات Member 1 */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* صفحة محمية: لازم تسجيل دخول */}
         <Route
           path="/profile"
           element={
@@ -38,7 +36,6 @@ export default function App() {
           }
         />
 
-        {/* اقتراح مكان (يوزر مسجل) */}
         <Route
           path="/suggest-place"
           element={
@@ -48,7 +45,6 @@ export default function App() {
           }
         />
 
-        {/* صفحات الأدمن (Member 5) */}
         <Route
           path="/admin"
           element={
@@ -57,6 +53,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+
         <Route
           path="/admin/places/new"
           element={
@@ -65,6 +62,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+
         <Route
           path="/admin/places/:id/edit"
           element={
@@ -72,6 +70,11 @@ export default function App() {
               <PlaceForm />
             </ProtectedRoute>
           }
+        />
+
+        <Route
+          path="/placeDetails/:id"
+          element={<PlaceDetails />}
         />
       </Routes>
 
