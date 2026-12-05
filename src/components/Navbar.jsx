@@ -8,7 +8,7 @@ export default function Navbar() {
   return (
     <nav className="site-navbar">
       <Link to="/" className="site-logo">
-        💎 Hidden Gems
+          <img src="/images/khafaya-navbar-logo-exact-color.png" alt="Khafaya" />
       </Link>
 
       <div className="site-nav-links">

@@ -1,3 +1,7 @@
+:root {
+  --site-green: #0F2F25;
+}
+
 /* Keeps the footer at the bottom of short pages */
 #root {
   display: flex;
@@ -9,14 +13,14 @@
   flex: 1;
 }
 
-/* ---------- Navbar (fixed at the top on every page) ---------- */
+/* ---------- Navbar ---------- */
 .site-navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--forest-dark, #17352b);
+  background: var(--site-green);
   color: white;
-  padding: 14px 8%;
+  padding: 8px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -25,11 +29,17 @@
 }
 
 .site-logo {
-  color: white;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: bold;
-  font-size: 19px;
+}
+
+.site-logo img {
+  width: 230px;
+  height: 63px;
+  object-fit: contain;
+  display: block;
 }
 
 .site-nav-links {
@@ -71,11 +81,10 @@
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--forest-dark, #17352b);
+  background: #0F2F25;
   color: white;
   padding: 30px 8% 0;
 }
-
 .site-footer-main {
   display: flex;
   justify-content: space-between;
@@ -132,5 +141,10 @@
   .site-nav-links {
     flex-wrap: wrap;
     gap: 12px;
+  }
+
+  .site-logo img {
+    width: 170px;
+    height: 48px;
   }
 }
