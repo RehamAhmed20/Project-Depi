@@ -1,4 +1,3 @@
-// MEMBER 5 - admin dashboard (route: /admin, admin only)
 import { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import "../styles/admin.css";
