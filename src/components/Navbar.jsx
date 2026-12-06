@@ -1,14 +1,20 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import "../styles/navbar.css";
 
 export default function Navbar() {
-  const { isAdmin } = useAuth();
+  const { user, isAdmin, logout } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    logout();
+    navigate("/login");
+  }
 
   return (
     <nav className="site-navbar">
       <Link to="/" className="site-logo">
-          <img src="/images/khafaya-navbar-logo-exact-color.png" alt="Khafaya" />
+        <img src="/images/khafaya-navbar-logo-exact-color.png" alt="Khafaya" />
       </Link>
 
       <div className="site-nav-links">
@@ -20,9 +26,24 @@ export default function Navbar() {
         {isAdmin && <NavLink to="/admin">Admin</NavLink>}
       </div>
 
-      <Link to="/login" className="site-login">
-        Log in
-      </Link>
+      {user ? (
+        <div className="site-auth-actions">
+          <Link to="/profile" className="site-login">
+            {user.name}
+          </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="site-login"
+          >
+            Logout
+          </button>
+        </div>
+      ) : (
+        <Link to="/login" className="site-login">
+          Log in
+        </Link>
+      )}
     </nav>
   );
 }
